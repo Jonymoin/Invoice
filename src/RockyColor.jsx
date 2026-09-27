@@ -6,7 +6,7 @@ const PREFIXES = ["Mr.", "Mrs.", "Ms.", "Dr.", "Engr."];
 const INITIAL_WORK_GROUPS = [
   "Washing Machine Repair",
   "Plumbing Service",
-  "Painting",
+  "Electrical Service",
   "Others",
   "Transportation"
 ];
@@ -110,7 +110,7 @@ export default function RockyColor() {
 
         <div style={{ borderBottom: "2px solid #111", paddingBottom: 14, marginBottom: 22 }}>
           <div style={{ fontSize: 20, fontWeight: 800 }}>LSH ENGINEERING PTE LTD</div>
-          <div style={{ fontSize: 12, color: "#555", marginTop: 4 }}>WasherTroubleshoot SG · Home repair & appliance service</div>
+          <div style={{ fontSize: 12, fontWeight: 700, color: "#333", marginTop: 4 }}>WasherTroubleshoot SG · Home repair & appliance service</div>
           <div style={{ fontSize: 12, color: "#555", marginTop: 2 }}>UEN: 201916839E · Tel: +65 8413 0016</div>
         </div>
 
@@ -118,7 +118,7 @@ export default function RockyColor() {
           <div style={{ fontSize: 22, fontWeight: 900, letterSpacing: 3 }}>INVOICE</div>
         </div>
 
-        {/* Invoice Details — NEW SECTION */}
+        {/* Invoice Details */}
         <div style={sectionLabel}>Invoice Details</div>
         <div style={{ display: "flex", gap: 10, marginBottom: 24, flexWrap: "wrap" }}>
           <div style={{ flex: 1, minWidth: 120 }}>
@@ -160,7 +160,15 @@ export default function RockyColor() {
           <input type="text" placeholder="Customer Name (optional)" value={toName} onChange={(e) => setToName(e.target.value)} style={{ ...field, flex: 1 }} />
         </div>
         <div style={{ display: "flex", gap: 10, marginBottom: 24 }}>
-          <input type="text" placeholder="Phone (optional)" value={toPhone} onChange={(e) => setToPhone(e.target.value)} style={{ ...field, flex: 1 }} />
+          <input
+            type="tel"
+            inputMode="numeric"
+            pattern="[0-9]*"
+            placeholder="Phone (optional)"
+            value={toPhone}
+            onChange={(e) => setToPhone(e.target.value.replace(/[^0-9]/g, ""))}
+            style={{ ...field, flex: 1 }}
+          />
           <input type="text" placeholder="Address (optional)" value={toAddress} onChange={(e) => setToAddress(e.target.value)} style={{ ...field, flex: 1 }} />
         </div>
 
@@ -214,6 +222,7 @@ export default function RockyColor() {
             <div>
               <div style={{ fontSize: 9, color: "#888", letterSpacing: 2, textTransform: "uppercase", marginBottom: 3 }}>Issued by</div>
               <div style={{ fontSize: 18, fontWeight: 800, color: "#111" }}>LSH ENGINEERING PRIVATE LIMITED</div>
+              <div style={{ fontSize: 12, fontWeight: 700, color: "#333", marginTop: 3 }}>WasherTroubleshoot SG</div>
               <div style={{ fontSize: 11, color: "#444", lineHeight: 1.8, marginTop: 4 }}>
                 707 Jurong West Street 71, #06-48, Singapore (640707)<br />
                 UEN: 201916839E · Tel: +65 8413 0016<br />

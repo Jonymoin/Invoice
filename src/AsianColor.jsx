@@ -11,6 +11,8 @@ const AsianInvoice = () => {
   const [toPhone, setToPhone] = useState("");
   const [toAddress, setToAddress] = useState("");
   const [invNo, setInvNo] = useState("436");
+  const [warranty, setWarranty] = useState("30 Days");
+  const [paymentMethod, setPaymentMethod] = useState("paynow");
   const [items, setItems] = useState([
     { description: "Washing Machine Repair", note: "", amount: "" },
     { description: "Transportation", note: "", amount: "" },
@@ -39,6 +41,8 @@ const AsianInvoice = () => {
     setToAddress("");
     setInvoiceDate("");
     setInvNo("436");
+    setWarranty("30 Days");
+    setPaymentMethod("paynow");
     setItems([
       { description: "Washing Machine Repair", note: "", amount: "" },
       { description: "Transportation", note: "", amount: "" },
@@ -120,6 +124,7 @@ const AsianInvoice = () => {
             <div>
               <p style={{ fontSize: 10, color: "#94a3b8", textTransform: "uppercase", letterSpacing: 2, margin: 0 }}>Invoice Generator</p>
               <p style={{ fontSize: 17, fontWeight: 800, color: "white", margin: "4px 0 0" }}>ASIAN CONS & ENGG PTE LTD</p>
+              <p style={{ fontSize: 11, fontWeight: 600, color: "#f97316", margin: "2px 0 0", letterSpacing: 1 }}>WashingSolutionSG</p>
             </div>
             <div style={{ textAlign: "right", fontSize: 11, color: "#94a3b8", lineHeight: 1.8 }}>
               <p style={{ margin: 0 }}>Co. Reg: 202334587K</p>
@@ -152,13 +157,20 @@ const AsianInvoice = () => {
             </div>
 
             <div style={{ display: "flex", gap: 10, marginBottom: 16 }}>
-              <input type="text" placeholder="Phone (optional)" value={toPhone}
-                onChange={(e) => setToPhone(e.target.value)} style={{ ...field, flex: 1 }} />
+              <input
+                type="tel"
+                inputMode="numeric"
+                pattern="[0-9]*"
+                placeholder="Phone (optional)"
+                value={toPhone}
+                onChange={(e) => setToPhone(e.target.value.replace(/[^0-9]/g, ""))}
+                style={{ ...field, flex: 1 }}
+              />
               <input type="text" placeholder="Address (optional)" value={toAddress}
                 onChange={(e) => setToAddress(e.target.value)} style={{ ...field, flex: 1 }} />
             </div>
 
-            <div style={{ display: "flex", gap: 12, marginBottom: 24 }}>
+            <div style={{ display: "flex", gap: 12, marginBottom: 16 }}>
               <div style={{ flex: 1 }}>
                 <label style={{ display: "block", fontSize: 11, color: "#9ca3af", marginBottom: 4 }}>Invoice Date</label>
                 <input type="date" value={invoiceDate} onChange={(e) => setInvoiceDate(e.target.value)}
@@ -169,6 +181,40 @@ const AsianInvoice = () => {
                 <input type="text" value={invNo} onChange={(e) => setInvNo(e.target.value)}
                   style={{ ...field, width: "100%" }} />
               </div>
+            </div>
+
+            <div style={{ marginBottom: 24 }}>
+              <label style={{ display: "block", fontSize: 11, color: "#9ca3af", marginBottom: 4 }}>Warranty</label>
+              <input type="text" value={warranty} onChange={(e) => setWarranty(e.target.value)}
+                style={{ ...field, width: "100%" }} placeholder="e.g. 30 Days" />
+            </div>
+
+            {/* Payment method section */}
+            <p style={{ fontSize: 11, fontWeight: 700, color: "#6b7280", textTransform: "uppercase", letterSpacing: 1, borderBottom: "2px solid #e5e7eb", paddingBottom: 8, marginBottom: 16 }}>Payment Method</p>
+
+            <div style={{ display: "flex", gap: 12, marginBottom: 24 }}>
+              <label style={{
+                display: "flex", alignItems: "center", gap: 8, flex: 1, cursor: "pointer",
+                border: "1px solid " + (paymentMethod === "cash" ? "#f97316" : "#d1d5db"),
+                background: paymentMethod === "cash" ? "#fff7ed" : "white",
+                borderRadius: 10, padding: "10px 16px",
+              }}>
+                <input type="checkbox" checked={paymentMethod === "cash"}
+                  onChange={() => setPaymentMethod("cash")}
+                  style={{ width: 16, height: 16, cursor: "pointer" }} />
+                <span style={{ fontWeight: 600, fontSize: 13, color: "#1f2937" }}>Cash</span>
+              </label>
+              <label style={{
+                display: "flex", alignItems: "center", gap: 8, flex: 1, cursor: "pointer",
+                border: "1px solid " + (paymentMethod === "paynow" ? "#f97316" : "#d1d5db"),
+                background: paymentMethod === "paynow" ? "#fff7ed" : "white",
+                borderRadius: 10, padding: "10px 16px",
+              }}>
+                <input type="checkbox" checked={paymentMethod === "paynow"}
+                  onChange={() => setPaymentMethod("paynow")}
+                  style={{ width: 16, height: 16, cursor: "pointer" }} />
+                <span style={{ fontWeight: 600, fontSize: 13, color: "#1f2937" }}>PayNow</span>
+              </label>
             </div>
 
             {/* Items section */}
@@ -241,7 +287,7 @@ const AsianInvoice = () => {
           </button>
         </div>
 
-        {/* ── Printable Invoice (সব inline style) ── */}
+        {/* ── Printable Invoice ── */}
         <div ref={invoiceRef} style={{ background: "white", borderRadius: 16, overflow: "hidden", border: "1px solid #e5e7eb", fontFamily: "'Segoe UI', sans-serif" }}>
 
           {/* Header */}
@@ -250,6 +296,7 @@ const AsianInvoice = () => {
               <div>
                 <p style={{ fontSize: 10, color: "#9ca3af", textTransform: "uppercase", letterSpacing: 2, margin: "0 0 4px" }}>Issued by</p>
                 <p style={{ fontSize: 17, fontWeight: 800, color: "#1e293b", margin: 0 }}>ASIAN CONS & ENGG PTE LTD</p>
+                <p style={{ fontSize: 11, fontWeight: 700, color: "#f97316", margin: "2px 0 0", letterSpacing: 1 }}>WashingSolutionSG</p>
                 <p style={{ fontSize: 11, color: "#6b7280", lineHeight: 1.9, marginTop: 6, margin: "6px 0 0" }}>
                   Co. Reg. No: 202334587K<br />
                   7030 Ang Mo Kio Ave 5, #01-53, Singapore 569880<br />
@@ -308,10 +355,38 @@ const AsianInvoice = () => {
               </div>
             </div>
 
-            {/* PayNow */}
-            <div style={{ marginTop: 20, background: "#fff7ed", border: "1px solid #fed7aa", borderRadius: 12, padding: "10px 16px", display: "inline-block" }}>
-              <span style={{ fontSize: 11, fontWeight: 700, color: "#92400e" }}>PAYNOW: </span>
-              <span style={{ fontSize: 15, fontWeight: 700, color: "#111827" }}>83714275K</span>
+            {/* Warranty + Payment method */}
+            <div style={{ marginTop: 20, display: "flex", gap: 12, flexWrap: "wrap" }}>
+              <div style={{ background: "#eff6ff", border: "1px solid #bfdbfe", borderRadius: 12, padding: "10px 16px" }}>
+                <span style={{ fontSize: 11, fontWeight: 700, color: "#1e40af" }}>WARRANTY: </span>
+                <span style={{ fontSize: 14, fontWeight: 700, color: "#111827" }}>{warranty}</span>
+              </div>
+
+              <div style={{ background: "#fff7ed", border: "1px solid #fed7aa", borderRadius: 12, padding: "10px 16px", display: "flex", alignItems: "center", gap: 16 }}>
+                <span style={{ fontSize: 11, fontWeight: 700, color: "#92400e" }}>PAYMENT:</span>
+
+                <span style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 13, fontWeight: 600, color: paymentMethod === "cash" ? "#111827" : "#9ca3af" }}>
+                  <span style={{
+                    width: 15, height: 15, borderRadius: 3, border: "1.5px solid #92400e",
+                    display: "inline-flex", alignItems: "center", justifyContent: "center",
+                    background: paymentMethod === "cash" ? "#92400e" : "white",
+                  }}>
+                    {paymentMethod === "cash" && <span style={{ color: "white", fontSize: 10, lineHeight: 1 }}>✓</span>}
+                  </span>
+                  Cash
+                </span>
+
+                <span style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 13, fontWeight: 600, color: paymentMethod === "paynow" ? "#111827" : "#9ca3af" }}>
+                  <span style={{
+                    width: 15, height: 15, borderRadius: 3, border: "1.5px solid #92400e",
+                    display: "inline-flex", alignItems: "center", justifyContent: "center",
+                    background: paymentMethod === "paynow" ? "#92400e" : "white",
+                  }}>
+                    {paymentMethod === "paynow" && <span style={{ color: "white", fontSize: 10, lineHeight: 1 }}>✓</span>}
+                  </span>
+                  PayNow
+                </span>
+              </div>
             </div>
 
             {/* Signature row */}
