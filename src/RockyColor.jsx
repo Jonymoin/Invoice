@@ -109,9 +109,11 @@ export default function RockyColor() {
       <div style={{ maxWidth: 760, margin: "0 auto", padding: "24px 16px", fontFamily: "'Segoe UI', sans-serif", background: "white", color: "#111" }}>
 
         <div style={{ borderBottom: "2px solid #111", paddingBottom: 14, marginBottom: 22 }}>
-          <div style={{ fontSize: 20, fontWeight: 800 }}>LSH ENGINEERING PTE LTD</div>
+          <div style={{ fontSize: 20, fontWeight: 800 }}>SHS ENGINEERING PTE LTD</div>
+                    <div style={{ fontSize: 12, color: "#555", marginTop: 2 }}>11 Sam Leong Road #01-12, Trio, Singapore 207903.</div>
+
           <div style={{ fontSize: 12, fontWeight: 700, color: "#333", marginTop: 4 }}>WasherTroubleshoot SG · Home repair & appliance service</div>
-          <div style={{ fontSize: 12, color: "#555", marginTop: 2 }}>UEN: 201916839E · Tel: +65 8413 0016</div>
+          <div style={{ fontSize: 12, color: "#555", marginTop: 2 }}>UEN: 202436115W · Tel: +65 8413 0016</div>
         </div>
 
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
