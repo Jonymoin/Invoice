@@ -223,11 +223,11 @@ export default function RockyColor() {
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
             <div>
               <div style={{ fontSize: 9, color: "#888", letterSpacing: 2, textTransform: "uppercase", marginBottom: 3 }}>Issued by</div>
-              <div style={{ fontSize: 18, fontWeight: 800, color: "#111" }}>LSH ENGINEERING PRIVATE LIMITED</div>
+              <div style={{ fontSize: 18, fontWeight: 800, color: "#111" }}>SHS ENGINEERING PRIVATE LIMITED</div>
               <div style={{ fontSize: 12, fontWeight: 700, color: "#333", marginTop: 3 }}>WasherTroubleshoot SG</div>
               <div style={{ fontSize: 11, color: "#444", lineHeight: 1.8, marginTop: 4 }}>
-                707 Jurong West Street 71, #06-48, Singapore (640707)<br />
-                UEN: 201916839E · Tel: +65 8413 0016<br />
+                11 Sam Leong Road #01-12, Trio, Singapore 207903.<br />
+                UEN: 202436115W · Tel: +65 8413 0016<br />
                 washertroubleshootsg@gmail.com
               </div>
             </div>
@@ -309,7 +309,7 @@ export default function RockyColor() {
                 </div>
               </div>
               <div style={{ marginTop: 20, textAlign: "right", width: "100%" }}>
-                <div style={{ fontSize: 12, fontWeight: 700, color: "#111", marginBottom: 7 }}>For LSH ENGINEERING PTE LTD</div>
+                <div style={{ fontSize: 12, fontWeight: 700, color: "#111", marginBottom: 7 }}>For SHS ENGINEERING PTE LTD</div>
                 <img
                   src="/sig.jpeg"
                   alt="Signature"
