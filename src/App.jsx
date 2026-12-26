@@ -1,4 +1,5 @@
 import AsianInvoice from "./AsianColor"
+import InvoiceMaker from "./InvoiceMaker"
 import RockyColor from "./RockyColor"
 
 
@@ -9,6 +10,7 @@ function App() {
     <>
       <div>
         Invoice
+        <InvoiceMaker />
         <AsianInvoice />
         <RockyColor />
       
